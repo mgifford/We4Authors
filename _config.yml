@@ -6,6 +6,7 @@ permalink: pretty
 plugins: []
 exclude:
   - README.md
+  - ACCESSIBILITY.md
   - Gemfile
   - Gemfile.lock
 markdown: kramdown
