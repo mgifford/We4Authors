@@ -29,6 +29,7 @@ Operating notes for anyone migrating the archived accessibilitycluster.com snaps
 
 ## Accessibility
 - Keep headings hierarchical (one H1 per page). Ensure link text is descriptive. Preserve meaningful alt attributes.
+- See [ACCESSIBILITY.md](ACCESSIBILITY.md) for the automated checks and what they do not cover.
 
 ## QA checklist per page
 - Does the slug match the archived path?

@@ -10,7 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
@@ -31,16 +33,23 @@ jobs:
           ln -s . _site/We4Authors || true
           htmlproofer ./_site --disable-external --ignore-files '/archive/'
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      # Checks for axe-core WCAG 2.2 A and AA failures, JavaScript errors, missing
+      # files and broken internal links. Only problems that are not already on the
+      # live site fail. See ACCESSIBILITY.md.
+      - name: Check the built site
+        uses: mgifford/tune-my-repos/.github/actions/site-check@493c074b1216f657f92da3d1567ecab147f392b2
         with:
-          node-version: 20
-
-      - name: Install pa11y-ci toolchain
-        run: npm install -g pa11y-ci http-server wait-on
-
-      - name: Run accessibility audit
-        run: |
-          http-server _site -p 4000 >/dev/null 2>&1 &
-          wait-on http://localhost:4000
-          pa11y-ci
+          site-dir: ./_site
+          pages: |
+            /
+            /about-cluster/
+            /main-results/
+            /invitation/
+            /blogs-&-events/
+            /partners-advisors-subcontractors-and-third-parties/
+            /authoringtool/
+            /we4authors-pilot-project/
+            /contact-us/
+            /main-results/presentation-of-the-features/
+            /main-results/live-testing-while-authoring/
+            /main-results/testing-the-whole-website/
